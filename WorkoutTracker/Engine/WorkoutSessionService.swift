@@ -256,7 +256,8 @@ enum WorkoutSessionService {
         // Backfills use the target for that date and only the history before it.
         let date = log.session?.startedAt ?? log.date
         let prescription = exercise.prescription(on: date, calendar: calendar)
-        let snapshot = exercise.snapshot(before: date, using: prescription, deload: log.deloadScope)
+        let snapshot = exercise.snapshot(before: date, using: prescription, deload: log.deloadScope,
+                                         calendar: calendar)
         let checkIn = log.session?.readiness
         let adjustment = log.isDeloading ? nil : ReadinessAdvisor.adjust(
             snapshot.recommendation, for: prescription, after: snapshot.previousPerformance,

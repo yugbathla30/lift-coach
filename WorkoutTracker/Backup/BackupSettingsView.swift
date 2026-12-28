@@ -31,7 +31,7 @@ struct BackupSection: View {
                     Text("Last automatic backup: \(lastBackup.formatted(date: .abbreviated, time: .shortened))")
                 }
                 Text("Backs up after every workout and whenever you leave the app. Pick a folder in iCloud Drive so a copy survives even if the app is deleted.")
-                if let expiry = InstallExpiry.date {
+                if let expiry = InstallExpiry.date, InstallExpiry.daysLeft != nil {
                     Text("This install works until \(expiry.formatted(date: .abbreviated, time: .shortened)).")
                 }
             }

@@ -203,7 +203,9 @@ struct WeeklyReport {
         }
 
         let exercises = program.orderedTemplates.flatMap(\.orderedExercises)
-        let adjustments = VolumeReviewService.suggest(for: program, from: sessions, weeks: weeks, bands: bands)
+        let accepted = program.weeklySetTargets[PlanDay.key(for: weeks.nextWeek.start, calendar: calendar)] != nil
+        let adjustments = accepted ? []
+            : VolumeReviewService.suggest(for: program, from: sessions, weeks: weeks, bands: bands)
         var actions = adjustments.compactMap { change in
             exercises.first { $0.id == change.id }.map { exercise in
                 "Next week, change \(exercise.name) from \(change.oldSets) to \(change.newSets) working sets. \(change.reason.label)."
@@ -213,7 +215,7 @@ struct WeeklyReport {
             let range = plateau.detail.suggestedRepRange
             actions.append("Try \(range.lowerBound)–\(range.upperBound) reps on your next \(plateau.name) workout.")
         }
-        if adjustments.isEmpty, let high = volume.filter({ $0.status == .above }).max(by: { $0.sets < $1.sets }) {
+        if !accepted, adjustments.isEmpty, let high = volume.filter({ $0.status == .above }).max(by: { $0.sets < $1.sets }) {
             actions.append("Do one fewer \(high.muscle.displayName.lowercased()) working set next week.")
         }
         if ReadinessAdvisor.reason(for: readiness.last?.checkIn) != nil {

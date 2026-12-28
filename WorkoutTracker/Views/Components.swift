@@ -58,9 +58,10 @@ struct NumberField<Value: Numeric & LosslessStringConvertible>: View {
             .focused($focused)
             .onAppear { text = Self.format(value) }
             .onChange(of: text) { _, new in
+                guard new != Self.format(value) else { return }   // showing the value is not an edit
                 let cleaned = new.replacingOccurrences(of: ",", with: ".")
                 if cleaned.isEmpty { value = nil }
-                else if let v = Value(cleaned) { value = v }
+                else if cleaned.count <= 9, let v = Value(cleaned) { value = v }   // no overflow from absurdly long entries
                 // An in-progress entry such as "2." keeps the last valid value.
             }
             .onChange(of: value) { _, new in
@@ -75,6 +76,8 @@ struct NumberField<Value: Numeric & LosslessStringConvertible>: View {
     private static func format(_ v: Value?) -> String {
         guard let v else { return "" }
         var s = String(describing: v)
+        // A calculated load such as 13 × 0.9 would otherwise show as 11.700000000000001.
+        if let d = v as? Double, d.isFinite { s = String(describing: (d * 1000).rounded() / 1000) }
         if s.hasSuffix(".0") { s.removeLast(2) }   // 10.0 → 10
         return s
     }

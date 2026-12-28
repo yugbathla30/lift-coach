@@ -14,17 +14,20 @@ enum SplitScheduler {
                            after last: @autoclosure () -> WorkoutSession?,
                            calendar: Calendar = .current) -> Suggestion? {
         let templates = program.orderedTemplates
+        let latest = last()
+        // A day already logged on this date is done, so move on to what follows it.
+        let doneID = latest.flatMap { calendar.isDate($0.startedAt, inSameDayAs: date) ? $0.template?.id : nil }
         if let plan, plan.programID == program.id, plan.day == PlanDay.key(for: date, calendar: calendar),
-           let template = templates.first(where: { $0.id == plan.templateID }) {
+           let template = templates.first(where: { $0.id == plan.templateID }), template.id != doneID {
             return Suggestion(template: template, source: .plan)
         }
         if program.scheduleMode == .weekdays {
             let weekday = calendar.component(.weekday, from: date)
-            if let template = templates.first(where: { $0.assignedWeekdays.contains(weekday) }) {
+            if let template = templates.first(where: { $0.assignedWeekdays.contains(weekday) && $0.id != doneID }) {
                 return Suggestion(template: template, source: .weekday)
             }
         }
-        guard let template = nextTemplate(after: last()?.template, in: templates) else { return nil }
+        guard let template = nextTemplate(after: latest?.template, in: templates) else { return nil }
         return Suggestion(template: template, source: .rotation)
     }
 

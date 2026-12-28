@@ -47,7 +47,8 @@ enum SetCoach {
             return Suggestion(weight: weight, reps: heldReps, reason: "\(result) \(limitation)")
         }
 
-        let failedEarly = performed.rir == 0 && reps < ceiling
+        // Reaching RIR 0 is only too hard when the target asks to stop short of it.
+        let failedEarly = performed.rir == 0 && target.rirRange.lowerBound > 0 && reps < ceiling
         if reps < floor || failedEarly || deloadTooHard {
             let result: String
             if reps < floor {

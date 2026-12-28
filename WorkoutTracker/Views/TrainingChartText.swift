@@ -18,7 +18,12 @@ enum TrainingChartText {
     }
 
     static func number(_ value: Double) -> String {
-        value.formatted(.number.precision(.significantDigits(1...15)))
+        rounded(value).formatted(.number.precision(.fractionLength(0...2)))
+    }
+
+    private static func rounded(_ value: Double) -> Double {
+        let result = (value * 100).rounded() / 100
+        return result == 0 ? 0 : result   // never "-0"
     }
 
     static func value(_ value: Double?, unit: String) -> String {
@@ -36,7 +41,7 @@ enum TrainingChartText {
 
     static func change(_ current: Double?, from previous: Double?, unit: String) -> String {
         guard let current, let previous else { return "Comparison unavailable" }
-        let difference = current - previous
+        let difference = rounded(current - previous)
         let sign = difference > 0 ? "+" : ""
         return "\(sign)\(number(difference)) \(unit) vs previous period"
     }

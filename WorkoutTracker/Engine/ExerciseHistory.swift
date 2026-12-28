@@ -17,6 +17,8 @@ struct SessionSummary: Identifiable, Equatable {
     let estimatedOneRepMax: Double?
     let totalDurationSeconds: Int
     let totalDistance: Double
+    /// False when another movement was done in this slot, so its loads don’t count as this lift’s best.
+    var isCurrentMovement = true
 
     var setsDescription: String {
         switch mode {
@@ -39,12 +41,13 @@ struct ExerciseProgress {
     let sessions: [SessionSummary]          // newest first
     let recommendation: Recommendation
 
+    private var currentMovement: [SessionSummary] { sessions.filter(\.isCurrentMovement) }
     var previous: SessionSummary? { sessions.first }
     var totalCompletedSets: Int { sessions.reduce(0) { $0 + $1.completedSets } }
     var totalVolume: Double { sessions.reduce(0) { $0 + $1.volume } }
-    var heaviestWeight: Double? { sessions.compactMap(\.topWeight).max() }
-    var bestEstimated1RM: Double? { sessions.compactMap(\.estimatedOneRepMax).max() }
-    var weightHistory: [(Date, Double)] { sessions.reversed().compactMap { s in s.topWeight.map { (s.date, $0) } } }
+    var heaviestWeight: Double? { currentMovement.compactMap(\.topWeight).max() }
+    var bestEstimated1RM: Double? { currentMovement.compactMap(\.estimatedOneRepMax).max() }
+    var weightHistory: [(Date, Double)] { currentMovement.reversed().compactMap { s in s.topWeight.map { (s.date, $0) } } }
     var repHistory: [(Date, Int)] { sessions.reversed().map { ($0.date, $0.totalReps) } }
     var rirHistory: [(Date, Double)] { sessions.reversed().compactMap { s in s.averageRIR.map { (s.date, $0) } } }
 }
@@ -85,7 +88,8 @@ enum ExerciseHistory {
 
 extension SetLog {
     var performedSet: PerformedSet {
-        PerformedSet(weight: weight, reps: reps, rir: rir, durationSeconds: durationSeconds, distance: distance)
+        PerformedSet(weight: weight, reps: reps, rir: rir, durationSeconds: durationSeconds, distance: distance,
+                     isIntensifier: [.drop, .myoRep, .lengthenedPartial].contains(setType))
     }
 }
 
@@ -118,20 +122,29 @@ extension TemplateExercise {
 
     func liftPerformances(before cutoff: Date, limit: Int = .max) -> [PerformedSession] {
         guard trackingMode.usesReps else { return [] }
-        let regular = completedLogs(before: cutoff).filter { $0.matchesMovement(of: self) && !$0.isDeloading }
-        let workouts = Dictionary(grouping: regular) { $0.session?.id }
-        let performances = workouts.values.compactMap { logs -> PerformedSession? in
-            let sets = logs.sorted { $0.order < $1.order }.flatMap { $0.completedWorkingSets.map(\.performedSet) }
-            guard !sets.isEmpty, let date = logs.first?.session?.startedAt else { return nil }
-            return PerformedSession(date: date, sets: sets)
+        let regular = completedLogs(before: cutoff).filter {
+            $0.matchesMovement(of: self) && !$0.isDeloading && $0.isReadinessAdjusted != true
         }
-        return Array(performances.sorted { $0.date > $1.date }.prefix(limit))
+        let workouts = Dictionary(grouping: regular) { $0.session?.id }
+        var seen: Set<UUID?> = []
+        var performances: [PerformedSession] = []
+        // Logs are newest first, so a limited request reads the sets of only the workouts it needs.
+        for log in regular where performances.count < limit && seen.insert(log.session?.id).inserted {
+            let logs = workouts[log.session?.id] ?? []
+            let sets = logs.sorted { $0.order < $1.order }.flatMap { $0.completedWorkingSets.map(\.performedSet) }
+            guard !sets.isEmpty, let date = log.session?.startedAt else { continue }
+            performances.append(PerformedSession(date: date, sets: sets))
+        }
+        return performances
     }
 
     func progress(before cutoff: Date?) -> ExerciseProgress {
         let sessions = completedLogs(before: cutoff).compactMap { log in
-            log.performedSession.map {
-                ExerciseHistory.summarize($0, id: log.id, mode: log.trackingMode, exerciseName: log.exerciseNameSnapshot)
+            log.performedSession.map { performed -> SessionSummary in
+                var summary = ExerciseHistory.summarize(performed, id: log.id, mode: log.trackingMode,
+                                                        exerciseName: log.exerciseNameSnapshot)
+                summary.isCurrentMovement = log.matchesMovement(of: self)
+                return summary
             }
         }
         return ExerciseProgress(sessions: sessions, recommendation: snapshot(before: cutoff).recommendation)
@@ -141,9 +154,16 @@ extension TemplateExercise {
 
     /// Picks the last two regular exposures in one pass for progression and readiness.
     func snapshot(before cutoff: Date?, using target: Prescription? = nil,
-                  deload: DeloadWeekGenerator.Scope? = nil) -> ExerciseSnapshot {
+                  deload: DeloadWeekGenerator.Scope? = nil, calendar: Calendar = .current) -> ExerciseSnapshot {
+        // A session made easier by a check-in says little about progress, so use it only when there is nothing else.
+        let unadjusted = logs.filter { $0.isReadinessAdjusted != true }
+        let hasUnadjusted = unadjusted.contains { log in
+            guard let s = log.session, s.isCompleted, !log.isDeloading, log.matchesMovement(of: self),
+                  log.performedSession != nil else { return false }
+            return cutoff.map { s.startedAt < $0 } ?? true
+        }
         var recent: [(id: UUID, performance: PerformedSession)] = []
-        for log in logs {
+        for log in hasUnadjusted ? unadjusted : logs {
             guard let s = log.session, s.isCompleted, !log.skipped, !log.isDeloading,
                   log.matchesMovement(of: self) else { continue }
             if let cutoff, s.startedAt >= cutoff { continue }
@@ -157,12 +177,25 @@ extension TemplateExercise {
                 if recent.count > 2 { recent.removeLast() }
             }
         }
-        let history = recent.map(\.performance)
+        var history = recent.map(\.performance)
+        for index in history.indices {
+            history[index].setGoal = prescription(on: history[index].date, calendar: calendar).sets
+        }
         return ExerciseSnapshot(
-            previous: history.first.map { ExerciseHistory.summarize($0, mode: trackingMode) },
+            previous: latestPerformance(before: cutoff).map { ExerciseHistory.summarize($0, mode: trackingMode) },
             previousPerformance: history.first,
             recommendation: recommendation(from: history, for: target ?? prescription, deload: deload)
         )
+    }
+
+    /// What was actually done last time, including a session made easier by a check-in.
+    private func latestPerformance(before cutoff: Date?) -> PerformedSession? {
+        let regular = completedLogs(before: cutoff).filter { !$0.isDeloading && $0.matchesMovement(of: self) }
+        guard let latest = regular.first(where: { $0.performedSession != nil }),
+              var performed = latest.performedSession else { return nil }
+        performed.sets = regular.filter { $0.session?.id == latest.session?.id }
+            .sorted { $0.order < $1.order }.flatMap { $0.performedSession?.sets ?? [] }
+        return performed
     }
 
     private func recommendation(from history: [PerformedSession], for prescription: Prescription,

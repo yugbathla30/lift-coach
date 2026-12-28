@@ -87,6 +87,7 @@ struct HomeView: View {
                             .font(.caption).foregroundStyle(Theme.secondaryText)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityHint("Opens the workout where you set this record")

@@ -63,6 +63,8 @@ private struct BodyweightHistory: View {
                         } label: {
                             LabeledContent(TrainingWeek.label(for: reading.date, includeYear: true),
                                            value: WorkoutSetText.load(reading.weight, unit: unit))
+                                .frame(maxWidth: .infinity)
+                                .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
                         .accessibilityHint("Edit this entry")
@@ -205,8 +207,13 @@ private struct BodyweightEditor: View {
         .environment(\.timeZone, TrainingWeek.calendar.timeZone)
         .onChange(of: day, initial: true) { _, _ in
             do {
-                existing = try entryForSelectedDay()
-                weight = existing.map { $0.kilograms / PlateSettings.kilogramsPerUnit(unit) }
+                let found = try entryForSelectedDay()
+                if let found {
+                    weight = found.kilograms / PlateSettings.kilogramsPerUnit(unit)
+                } else if existing != nil {
+                    weight = nil   // it belonged to the other date; a newly typed weight is kept
+                }
+                existing = found
             } catch {
                 existing = nil
                 weight = nil

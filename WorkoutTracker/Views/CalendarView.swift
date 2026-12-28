@@ -13,11 +13,22 @@ struct CalendarView: View {
     var body: some View {
         CalendarContent(today: today, selectedDate: $selectedDate, month: $month)
             .onChange(of: scenePhase) { _, phase in
-                if phase == .active { today = Calendar.current.startOfDay(for: .now) }
+                if phase == .active { refreshToday() }
             }
-            .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
-                today = Calendar.current.startOfDay(for: .now)
+            .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: RunLoop.main)) { _ in
+                refreshToday()
             }
+    }
+
+    /// Moves a calendar left on "today" along with the date, so today's workout isn't logged to yesterday.
+    private func refreshToday() {
+        let now = Calendar.current.startOfDay(for: .now)
+        guard now != today else { return }
+        if selectedDate == today {
+            selectedDate = now
+            month = CalendarMath.startOfMonth(now)
+        }
+        today = now
     }
 }
 
@@ -78,7 +89,8 @@ private struct CalendarContent: View {
         let plansByDay = Dictionary(programPlans.map { ($0.day, $0) }, uniquingKeysWith: { first, _ in first })
         let plan = plansByDay[PlanDay.key(for: selectedDate, calendar: cal)]
         let done = daySessions
-        let suggestion = suggestion(for: plan)
+        let openPlan = plan.flatMap { $0.completedSession(in: done, calendar: cal) == nil ? $0 : nil }
+        let suggestion = suggestion(for: openPlan)
         let workoutDate = proposedWorkoutDate
 
         NavigationStack {
@@ -289,7 +301,12 @@ private struct CalendarContent: View {
     // MARK: Start / log
 
     private var proposedWorkoutDate: Date {
-        isToday ? .now : (cal.date(bySettingHour: 12, minute: 0, second: 0, of: selectedDate) ?? selectedDate)
+        if isToday { return .now }
+        let noon = cal.date(bySettingHour: 12, minute: 0, second: 0, of: selectedDate) ?? selectedDate
+        // Keep several workouts back-filled on one day in the order they were logged.
+        guard let last = daySessions.last?.startedAt, last >= noon else { return noon }
+        let next = last.addingTimeInterval(60)
+        return cal.isDate(next, inSameDayAs: selectedDate) ? next : last
     }
 
     @ViewBuilder private func startButton(for template: WorkoutTemplate) -> some View {

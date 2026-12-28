@@ -61,8 +61,9 @@ enum VolumeAdjuster {
             let delta = reason.setChange
             let target = bands[muscle.rawValue] ?? VolumeCalculator.defaultTarget
             let projected = totals[muscle, default: 0] + Double(delta)
-            // One template set contributes a full set to its primary muscle. Hold if the band cannot fit that step.
-            guard projected >= Double(target.lowerBound), projected <= Double(target.upperBound) else { continue }
+            // One template set contributes a full set to its primary muscle. Hold if that
+            // step would leave the band; a step from outside back toward the band is always allowed.
+            guard delta < 0 ? projected >= Double(target.lowerBound) : projected <= Double(target.upperBound) else { continue }
             let candidates = exercises.filter { exercise in
                 guard exercise.primary == muscle, exercise.sets > 0,
                       delta < 0 ? exercise.sets > 1 : exercise.sets < Int.max else { return false }

@@ -19,10 +19,11 @@ enum InstallExpiry {
         return plist["ExpirationDate"] as? Date
     }()
 
-    /// Whole days left (0 = expires within 24 hours).
+    /// Whole days left (0 = expires within 24 hours). Nil once the date has passed: an app that still opens
+    /// was refreshed on the phone, which doesn’t update the profile inside its bundle.
     static var daysLeft: Int? {
-        guard let date else { return nil }
-        return max(0, Int(date.timeIntervalSinceNow / 86_400))
+        guard let date, date > .now else { return nil }
+        return Int(date.timeIntervalSinceNow / 86_400)
     }
 
     static var shouldWarn: Bool { (daysLeft ?? .max) <= 2 }
@@ -30,7 +31,7 @@ enum InstallExpiry {
     static var warningText: String {
         guard let date else { return "" }
         let when = date.formatted(.dateTime.weekday(.wide).hour().minute())
-        return "This install stops opening \(when). Plug your iPhone into your Mac and press ⌘R in Xcode – your data stays."
+        return "This install stops opening \(when). Refresh it in SideStore, or plug your iPhone into your Mac and press ⌘R in Xcode. Your data stays."
     }
 
     private static let reminderID = "install-expiry-reminder"
@@ -47,7 +48,7 @@ enum InstallExpiry {
 
         let content = UNMutableNotificationContent()
         content.title = "Lift Coach needs a refresh"
-        content.body = "The app stops opening soon. Plug your iPhone into your Mac and press ⌘R in Xcode. Your data is safe."
+        content.body = "The app stops opening soon. Refresh it in SideStore, or plug your iPhone into your Mac and press ⌘R in Xcode. Your data is safe."
         content.sound = .default
 
         let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: fire)

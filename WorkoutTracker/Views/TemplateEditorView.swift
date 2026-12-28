@@ -12,6 +12,17 @@ struct TemplateEditorView: View {
     @State private var editMode: EditMode = .inactive
 
     var body: some View {
+        // Tabs keep their screens open, so this can outlive a delete or restore made in another tab.
+        if template.isDeleted || template.modelContext == nil {
+            ContentUnavailableView("Workout day unavailable", systemImage: "calendar.badge.exclamationmark")
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(Theme.background)
+        } else {
+            content
+        }
+    }
+
+    @ViewBuilder private var content: some View {
         let exercises = template.orderedExercises
         List {
             Section("Day") {

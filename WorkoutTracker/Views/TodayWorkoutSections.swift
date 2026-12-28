@@ -38,15 +38,17 @@ struct TodayWorkoutSections: View {
 
     var body: some View {
         let open = openSessions.first
+        // Once today's plan is logged, suggest what follows it.
+        let plan = plans.first.flatMap { $0.completedSession(in: recent, calendar: calendar) == nil ? $0 : nil }
         let suggestion = program.flatMap { program in
-            SplitScheduler.suggestion(for: program, on: referenceDate, plan: plans.first, after: recent.first {
+            SplitScheduler.suggestion(for: program, on: referenceDate, plan: plan, after: recent.first {
                 $0.startedAt < referenceDate && $0.template?.program?.id == program.id
             }, calendar: calendar)
         }
         let upcoming = open?.template ?? suggestion?.template
         let request = GuidanceRequest(date: referenceDate, programID: program?.id, templateID: upcoming?.id,
                                       intervalWeeks: intervalWeeks)
-        let current = guidance.flatMap { $0.request == request ? $0 : nil }
+        let current = guidance.flatMap { $0.request.matches(request) ? $0 : nil }
 
         Section {
             workoutCard(open: open, suggestion: suggestion)
@@ -58,7 +60,8 @@ struct TodayWorkoutSections: View {
             DeloadSection(program: program, referenceDate: $referenceDate, assessment: current?.deload)
         }
 
-        if let plateaus = current?.plateaus, !plateaus.isEmpty {
+        let plateaus = (current?.plateaus ?? []).filter { !$0.exercise.isDeleted && $0.exercise.modelContext != nil }
+        if !plateaus.isEmpty {
             Section("Plateau") {
                 ForEach(plateaus) { plateau in
                     NavigationLink {
@@ -89,7 +92,7 @@ struct TodayWorkoutSections: View {
                 .buttonStyle(.primaryAction)
             } else if let suggestion {
                 let template = suggestion.template
-                workoutTitle(template.name, status: status(for: suggestion.source))
+                workoutTitle(template.name, status: status(for: suggestion))
                 if template.isReadyToLog {
                     StartWorkoutButton(template: template, onStart: onOpenWorkout) {
                         Label(offersCheckIn ? "Check in & start" : "Start workout", systemImage: "play.fill")
@@ -137,8 +140,12 @@ struct TodayWorkoutSections: View {
         .accessibilityAddTraits(.isHeader)
     }
 
-    private func status(for source: SplitScheduler.Suggestion.Source) -> String {
-        switch source {
+    private func status(for suggestion: SplitScheduler.Suggestion) -> String {
+        let doneToday = recent.contains {
+            $0.template?.id == suggestion.template.id && calendar.isDate($0.startedAt, inSameDayAs: referenceDate)
+        }
+        if doneToday { return "Completed today" }
+        switch suggestion.source {
         case .plan: return "Planned for today"
         case .weekday: return "Assigned for today"
         case .rotation: return "Next in your rotation"
@@ -175,6 +182,11 @@ struct TodayWorkoutSections: View {
         let programID: UUID?
         let templateID: UUID?
         let intervalWeeks: Int
+
+        /// Guidance for an earlier moment stays on screen until its refresh finishes.
+        func matches(_ other: Self) -> Bool {
+            programID == other.programID && templateID == other.templateID && intervalWeeks == other.intervalWeeks
+        }
     }
 
     private struct Guidance {
@@ -186,6 +198,12 @@ struct TodayWorkoutSections: View {
     private struct PlateauRow: Identifiable {
         let exercise: TemplateExercise
         let message: String
-        var id: UUID { exercise.id }
+        let id: UUID
+
+        init(exercise: TemplateExercise, message: String) {
+            self.exercise = exercise
+            self.message = message
+            id = exercise.id
+        }
     }
 }

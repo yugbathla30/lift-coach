@@ -39,8 +39,14 @@ enum DeloadService {
             weeks.append(week)
         } else {
             guard let index = activeIndex else { return }
-            if weeks[index].start < date {
-                weeks[index] = .init(start: weeks[index].start, end: date)
+            let week = weeks[index]
+            // Only a week with logged deload work counts as recovery; one started by mistake is removed.
+            let wasUsed = program.templates.flatMap(\.sessions).contains {
+                $0.isDeload == true && $0.startedAt >= week.start && $0.startedAt < date
+                    && ($0.isCompleted || $0.exerciseLogs.contains { $0.sets.contains(where: \.isCompleted) })
+            }
+            if wasUsed {
+                weeks[index] = .init(start: week.start, end: date)
             } else {
                 weeks.remove(at: index)
             }

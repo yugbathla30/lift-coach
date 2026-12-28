@@ -9,6 +9,17 @@ struct ExerciseEditorView: View {
     @State private var showingLibrary = false
 
     var body: some View {
+        // Tabs keep their screens open, so this can outlive a delete or restore made in another tab.
+        if exercise.isDeleted || exercise.modelContext == nil {
+            ContentUnavailableView("Exercise unavailable", systemImage: "dumbbell")
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(Theme.background)
+        } else {
+            content
+        }
+    }
+
+    @ViewBuilder private var content: some View {
         Form {
             Section("Exercise") {
                 TextField("Name", text: $exercise.name)
@@ -151,10 +162,10 @@ struct ExerciseEditorView: View {
         } header: {
             Text("Prescription")
         } footer: {
-            if !exercise.isConfigured {
-                Text(missingHint).foregroundStyle(Theme.warning)
-            } else if let lo = exercise.minReps, let hi = exercise.maxReps, hi < lo {
+            if exercise.trackingMode.usesReps, let lo = exercise.minReps, let hi = exercise.maxReps, hi < lo {
                 Text("Max reps must be at least min reps.").foregroundStyle(Theme.danger)
+            } else if !exercise.isConfigured {
+                Text(missingHint).foregroundStyle(Theme.warning)
             } else if let inc = exercise.weightIncrement, let w = exercise.startingWeight, w > 0, inc > w * 0.25 {
                 Text("A \(WeightFormat.string(inc)) increment is \(Int((inc / w * 100).rounded()))% of your starting weight – most lifters use 1–2.5 \(unit) for small lifts.")
                     .foregroundStyle(Theme.warning)

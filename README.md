@@ -45,7 +45,7 @@ flowchart LR
     A[Log a set] --> B{Reps against the target range}
     B -->|Above it| C[Add weight,<br>back to the lowest reps]
     B -->|Inside it| D[Hold the weight]
-    B -->|Below it, or failed early| E[Take weight off]
+    B -->|Below it, or failed too early| E[Take weight off]
     C --> F[Rest timer<br>shows the next target]
     D --> F
     E --> F
@@ -71,7 +71,7 @@ flowchart LR
 | **Recovery** | Lighter load after two stalled sessions | Check-ins, plateau detection and deload weeks |
 | **Volume** | Total per exercise | Weekly sets per muscle against targets |
 | **Finished workouts** | Read-only | Can be edited, continued or deleted |
-| **Size** | about 3,300 lines, 23 tests | about 11,700 lines, 137 tests |
+| **Size** | about 3,300 lines, 23 tests | about 11,900 lines, 147 tests |
 
 Both can be on the same phone, each with its own data. To bring history over, use **Workouts → Backup → Export backup file…** in Workouts, then **Workouts → Backup → Restore from backup…** here. Restoring replaces whatever is already in Lift Coach.
 
@@ -127,7 +127,7 @@ cp -R build/derived/Build/Products/Release-iphoneos/WorkoutTracker.app build/ipa
 
 | What goes wrong | Why | What to do |
 |---|---|---|
-| **7-day expiration** | Free provisioning profiles last 7 days. After that the app refuses to launch until it is signed again. | Press **Cmd + R** or refresh in SideStore every week. The app warns when it is close to expiring. |
+| **7-day expiration** | Free provisioning profiles last 7 days. After that the app refuses to launch until it is signed again. | Press **Cmd + R** or refresh in SideStore every week. After an Xcode install the app warns when it is close to expiring. It can't see SideStore refreshes, so check the date there. |
 | **3 active app limit** | A free Apple ID allows 3 sideloaded apps per phone, and **SideStore itself takes 1 of the 3**. | Plan on 2 apps next to SideStore. Remove one before adding another. |
 | **10 App IDs per 7 days** | Each new bundle identifier uses one, and every widget, extension or watch target needs its own. | Don't keep renaming the bundle identifier. Used ones free up after 7 days. |
 | **Bundle ID collisions** | An identifier can belong to only one team, so a generic or already used one fails to sign. | Use your own prefix. The `com.yug.*` identifiers in this repo are mine. |

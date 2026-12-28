@@ -58,7 +58,9 @@ struct StartWorkoutButton<Title: View>: View {
             onStart(open)
             return
         }
-        onStart(WorkoutSessionService.start(template, in: context, now: date, readiness: checkIn, calendar: calendar))
+        let session = WorkoutSessionService.start(template, in: context, now: date, readiness: checkIn, calendar: calendar)
+        try? context.save()
+        onStart(session)
     }
 
     private struct Prompt: Identifiable {

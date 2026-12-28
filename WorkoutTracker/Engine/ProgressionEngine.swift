@@ -46,6 +46,8 @@ struct PerformedSet: Equatable {
     var rir: Int?
     var durationSeconds: Int?
     var distance: Double?
+    /// Drop, myo-rep and lengthened-partial sets count as work but don’t set the next working load.
+    var isIntensifier = false
 
     func load(for mode: TrackingMode) -> Double? {
         guard let weight else { return mode == .bodyweightReps ? 0 : nil }
@@ -60,6 +62,18 @@ struct PerformedSession: Equatable {
     var date: Date
     var sets: [PerformedSet]
     var isDeload = false
+    /// Sets prescribed on that date, when it differs from today’s prescription.
+    var setGoal: Int?
+
+    var straightSets: [PerformedSet] {
+        let straight = sets.filter { !$0.isIntensifier }
+        return straight.isEmpty ? sets : straight
+    }
+
+    /// Heaviest load and the most reps done with it.
+    var topSet: (load: Double, reps: Int) {
+        sets.map { (load: $0.weight ?? 0, reps: $0.reps ?? 0) }.max { ($0.load, $0.reps) < ($1.load, $1.reps) } ?? (0, 0)
+    }
 
     var estimatedOneRepMax: Double? {
         sets.compactMap { ExerciseHistory.estimatedOneRepMax(weight: $0.weight, reps: $0.reps) }.max()
@@ -118,21 +132,23 @@ enum ProgressionEngine {
 
     private enum Outcome { case hitTop, inRange, missed }
 
-    private static func outcome(_ working: [PerformedSet], p: Prescription) -> Outcome {
-        guard working.count >= p.sets!, working.allSatisfy({
+    private static func outcome(_ working: [PerformedSet], of session: PerformedSession, p: Prescription) -> Outcome {
+        // Judge the session by the sets asked for that day, which may differ from today’s.
+        let done = p.targetRIRRange == nil ? working.count : session.sets.count
+        guard done >= session.setGoal ?? p.sets!, working.allSatisfy({
             ($0.reps ?? 0) >= p.minReps! && $0.load(for: p.mode) != nil
         }) else { return .missed }
         return working.allSatisfy { ($0.reps ?? 0) >= p.maxReps! } ? .hitTop : .inRange
     }
 
     static func workingLoad(_ session: PerformedSession, p: Prescription) -> Double {
-        let loads = session.sets.compactMap { $0.load(for: p.mode) }
+        let loads = session.straightSets.compactMap { $0.load(for: p.mode) }
         // With live adjustments, the lightest load is the one demonstrated across all sets.
         return (p.targetRIRRange == nil ? loads.max() : loads.min()) ?? p.startingWeight ?? 0
     }
 
     private static func workingSets(_ session: PerformedSession, p: Prescription, at load: Double) -> [PerformedSet] {
-        if p.targetRIRRange != nil { return session.sets }
+        if p.targetRIRRange != nil { return session.straightSets }
         return Array(session.sets.lazy.filter { $0.load(for: p.mode) == load && $0.reps != nil }.prefix(p.sets!))
     }
 
@@ -153,7 +169,7 @@ enum ProgressionEngine {
         let working = workingSets(last, p: p, at: load)
         let rirs = (p.targetRIRRange == nil ? last.sets : working).compactMap(\.recordedRIR)
 
-        switch outcome(working, p: p) {
+        switch outcome(working, of: last, p: p) {
         case .hitTop:
             let lastTime = performanceText(working)
             if let target = p.targetRIRRange, rirs.contains(where: { $0 < target.lowerBound }) {
@@ -235,7 +251,7 @@ enum ProgressionEngine {
         }
         let durations = last.sets.compactMap(\.durationSeconds)
         let shortest = durations.min() ?? 0
-        let completedAll = durations.count >= sets && shortest >= target
+        let completedAll = durations.count >= last.setGoal ?? sets && shortest >= target
         if completedAll {
             if let inc = p.durationIncrementSeconds, inc > 0 {
                 let next = shortest + inc

@@ -151,9 +151,13 @@ struct WorkoutSessionView: View {
         guard var edit else { return }
         let existing = edit[log]
         let suggested = existing.isEmpty ? WorkoutSessionService.suggestedSets(for: log) : []
-        edit[log] = suggested.isEmpty
-            ? existing + [WorkoutSessionService.nextSet(after: existing.last)]
-            : suggested
+        if suggested.isEmpty {
+            let added = WorkoutSessionService.nextSet(after: existing.last)
+            added.isCompleted = !existing.isEmpty   // adding a set to a finished workout means it was done
+            edit[log] = existing + [added]
+        } else {
+            edit[log] = suggested
+        }
         self.edit = edit
     }
 

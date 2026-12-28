@@ -82,7 +82,10 @@ struct RootView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active && weeklyReminderEnabled { reportReminder.update(enabled: true) }
             // Leaving the app is the last chance to save a copy before iOS may suspend it.
-            if phase == .background { AutoBackup.runQuietly(context: context) }
+            if phase == .background {
+                if context.hasChanges { try? context.save() }
+                AutoBackup.runQuietly(context: context)
+            }
         }
     }
 }

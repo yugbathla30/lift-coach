@@ -84,6 +84,8 @@ enum FatigueMonitor {
               let estimate = latest.estimatedOneRepMax else { return false }
         let baseline = recent.dropFirst().compactMap(\.estimatedOneRepMax)
         guard baseline.count == referenceExposureCount, let best = baseline.max() else { return false }
-        return estimate <= (best * 0.95).nextUp
+        // Fewer reps right after a load increase are expected, not a sign of fatigue.
+        let earlierTopLoad = recent.dropFirst().map(\.topSet.load).max() ?? 0
+        return latest.topSet.load <= earlierTopLoad && estimate <= (best * 0.95).nextUp
     }
 }

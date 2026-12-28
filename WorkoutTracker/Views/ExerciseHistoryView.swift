@@ -6,6 +6,17 @@ struct ExerciseHistoryView: View {
     let exercise: TemplateExercise
 
     var body: some View {
+        // Tabs keep their screens open, so this can outlive a delete or restore made in another tab.
+        if exercise.isDeleted || exercise.modelContext == nil {
+            ContentUnavailableView("Exercise unavailable", systemImage: "dumbbell")
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(Theme.background)
+        } else {
+            content
+        }
+    }
+
+    @ViewBuilder private var content: some View {
         let progress = exercise.progress
         List {
             if exercise.trackingMode.usesLoad {

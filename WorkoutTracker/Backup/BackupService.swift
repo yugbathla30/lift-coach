@@ -91,7 +91,7 @@ enum BackupService {
     fileprivate static let fileNamePrefix = "Lift Coach Backup"
 
     static func datedFileNameStem(on date: Date) -> String {
-        "\(fileNamePrefix) \(date.formatted(.iso8601.year().month().day()))"
+        "\(fileNamePrefix) \(PlanDay.key(for: date, calendar: .current))"
     }
 
     static var encoder: JSONEncoder {
@@ -403,7 +403,29 @@ enum AutoBackup {
         let ok = url.startAccessingSecurityScopedResource()
         defer { if ok { url.stopAccessingSecurityScopedResource() } }
         let data = try url.bookmarkData()
+        try keepExistingBackups(in: url)
         UserDefaults.standard.set(data, forKey: bookmarkKey)
+    }
+
+    /// A fresh install must never overwrite the backup it is about to be restored from, so files already
+    /// in a newly chosen folder are renamed and stay available to Restore.
+    private static func keepExistingBackups(in folder: URL) throws {
+        let time = Date.now.formatted(.iso8601.year().month().day().time(includingFractionalSeconds: false))
+            .replacingOccurrences(of: ":", with: "")
+        for stem in [BackupService.fileNamePrefix, BackupService.datedFileNameStem(on: .now)] {
+            let existing = folder.appendingPathComponent("\(stem).json")
+            // Also true for an iCloud file that has not been downloaded to this phone yet.
+            guard (try? existing.checkPromisedItemIsReachable()) == true else { continue }
+            let kept = folder.appendingPathComponent("\(stem) (kept \(time)).json")
+            var coordinationError: NSError?
+            var moveError: Error?
+            NSFileCoordinator().coordinate(writingItemAt: existing, options: .forMoving,
+                                           writingItemAt: kept, options: .forReplacing,
+                                           error: &coordinationError) { source, destination in
+                do { try FileManager.default.moveItem(at: source, to: destination) } catch { moveError = error }
+            }
+            if let error = coordinationError ?? moveError { throw error }
+        }
     }
 
     static func clearFolder() {

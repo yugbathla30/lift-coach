@@ -225,6 +225,7 @@ struct LiveWorkoutLog: View {
             Haptics.setCompleted()
         }
         didResolve([set], in: log)
+        try? context.save()   // a crash or forced quit mid-workout must not lose logged sets
     }
 
     private func records(for log: ExerciseLog) -> [PersonalRecords.Record] {

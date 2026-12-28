@@ -10,7 +10,7 @@ struct TrainingProgressView: View {
     var body: some View {
         NavigationStack(path: $path) {
             LiftCatalogView(onOpenWorkout: { presentedWorkout = $0 }, onOpenReport: { path.append(Date.now) })
-                .navigationDestination(for: Date.self) { WeeklyReportView(initialDate: $0) }
+                .navigationDestination(for: Date.self) { WeeklyReportView(initialDate: $0).id($0) }
         }
         .fullScreenCover(item: $presentedWorkout) { WorkoutSessionView(session: $0) }
         .onChange(of: requestedReportDate, initial: true) { _, date in
@@ -122,6 +122,17 @@ struct LiftProgressView: View {
     let onOpenWorkout: (WorkoutSession) -> Void
 
     var body: some View {
+        // Tabs keep their screens open, so this can outlive a delete or restore made in another tab.
+        if exercise.isDeleted || exercise.modelContext == nil {
+            ContentUnavailableView("Exercise unavailable", systemImage: "dumbbell")
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(Theme.background)
+        } else {
+            content
+        }
+    }
+
+    @ViewBuilder private var content: some View {
         let progress = LiftProgress(exercise: exercise)
         let mode = chosenMode.flatMap { progress.modes.contains($0) ? $0 : nil } ?? exercise.trackingMode
         let options = LiftProgress.Metric.options(for: mode)
@@ -386,6 +397,17 @@ private struct ProgressPointView: View {
     let onOpenWorkout: (WorkoutSession) -> Void
 
     var body: some View {
+        // Tabs keep their screens open, so this can outlive a delete or restore made in another tab.
+        if exercise.isDeleted || exercise.modelContext == nil {
+            ContentUnavailableView("Exercise unavailable", systemImage: "dumbbell")
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(Theme.background)
+        } else {
+            content
+        }
+    }
+
+    @ViewBuilder private var content: some View {
         List {
             if let point = LiftProgress(exercise: exercise).points(for: metric, mode: mode, weight: weight)
                 .first(where: { $0.id == pointID }) {
