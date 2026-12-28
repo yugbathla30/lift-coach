@@ -1,0 +1,1785 @@
+{
+  "exportedAt": "2026-12-09T00:00:00Z",
+  "formatVersion": 1,
+  "programs": [
+    {
+      "createdAt": "2026-12-05T12:00:00Z",
+      "id": "BDA1D9C2-B428-4644-98C5-DA36E507CB6F",
+      "isActive": true,
+      "isDefaultSeed": true,
+      "name": "My 5-Day Split",
+      "scheduleModeRaw": "sequential",
+      "templates": [
+        {
+          "assignedWeekdays": [],
+          "category": "Back / Biceps",
+          "createdAt": "2026-12-05T12:00:00Z",
+          "exercises": [
+            {
+              "createdAt": "2026-12-05T12:00:00Z",
+              "id": "E9CB96CB-0213-4E6E-95F6-7E9831953DDC",
+              "isOptional": false,
+              "maxReps": 12,
+              "minReps": 8,
+              "name": "Lat Pulldown",
+              "notes": "",
+              "order": 0,
+              "prescribedSets": 3,
+              "primaryMuscleRaw": "lats",
+              "restSeconds": 120,
+              "secondaryMusclesRaw": [
+                "biceps",
+                "rearDelts"
+              ],
+              "startingWeight": 15,
+              "suggestedMaxReps": 12,
+              "suggestedMinReps": 8,
+              "suggestedSets": 3,
+              "trackingModeRaw": "weightReps",
+              "weightIncrement": 2.5
+            },
+            {
+              "createdAt": "2026-12-05T12:00:00Z",
+              "id": "A9767B33-0FC8-4413-9624-92042EFFA8DA",
+              "isOptional": false,
+              "maxReps": 12,
+              "minReps": 8,
+              "name": "Seated Cable Row",
+              "notes": "",
+              "order": 1,
+              "prescribedSets": 3,
+              "primaryMuscleRaw": "upperBack",
+              "restSeconds": 90,
+              "secondaryMusclesRaw": [
+                "lats",
+                "biceps",
+                "rearDelts"
+              ],
+              "startingWeight": 10,
+              "suggestedMaxReps": 12,
+              "suggestedMinReps": 8,
+              "suggestedSets": 3,
+              "trackingModeRaw": "weightReps",
+              "weightIncrement": 10
+            },
+            {
+              "createdAt": "2026-12-05T12:00:00Z",
+              "id": "C945201C-B679-404F-97DA-4CD9349F315A",
+              "isOptional": false,
+              "maxReps": 12,
+              "minReps": 8,
+              "name": "One-Arm Dumbbell Row",
+              "notes": "",
+              "order": 2,
+              "prescribedSets": 3,
+              "primaryMuscleRaw": "lats",
+              "restSeconds": 90,
+              "secondaryMusclesRaw": [
+                "upperBack",
+                "biceps"
+              ],
+              "startingWeight": 10,
+              "suggestedMaxReps": 12,
+              "suggestedMinReps": 8,
+              "suggestedSets": 3,
+              "trackingModeRaw": "weightReps",
+              "weightIncrement": 10
+            },
+            {
+              "createdAt": "2026-12-05T12:00:00Z",
+              "id": "D4C22A64-1FD0-4498-B88B-A3C836EB499C",
+              "isOptional": false,
+              "maxReps": 15,
+              "minReps": 10,
+              "name": "Straight-Arm Pulldown",
+              "notes": "",
+              "order": 3,
+              "prescribedSets": 3,
+              "primaryMuscleRaw": "lats",
+              "restSeconds": 60,
+              "secondaryMusclesRaw": [
+                "triceps"
+              ],
+              "startingWeight": 10,
+              "suggestedMaxReps": 15,
+              "suggestedMinReps": 10,
+              "suggestedSets": 3,
+              "trackingModeRaw": "weightReps",
+              "weightIncrement": 10
+            },
+            {
+              "createdAt": "2026-12-05T12:00:00Z",
+              "id": "8B3918D8-E9D7-4C63-9532-AF979767B16D",
+              "isOptional": false,
+              "maxReps": 15,
+              "minReps": 10,
+              "name": "Cable Bicep Curl",
+              "notes": "",
+              "order": 4,
+              "prescribedSets": 3,
+              "primaryMuscleRaw": "biceps",
+              "restSeconds": 60,
+              "secondaryMusclesRaw": [
+                "forearms"
+              ],
+              "startingWeight": 10,
+              "suggestedMaxReps": 15,
+              "suggestedMinReps": 10,
+              "suggestedSets": 3,
+              "trackingModeRaw": "weightReps",
+              "weightIncrement": 10
+            },
+            {
+              "createdAt": "2026-12-05T12:00:00Z",
+              "id": "156EB143-D093-4F3D-8DC7-31D8F5B98BCA",
+              "isOptional": false,
+              "maxReps": 12,
+              "minReps": 8,
+              "name": "Preacher Curl",
+              "notes": "",
+              "order": 5,
+              "prescribedSets": 3,
+              "primaryMuscleRaw": "biceps",
+              "restSeconds": 60,
+              "secondaryMusclesRaw": [
+                "forearms"
+              ],
+              "startingWeight": 10,
+              "suggestedMaxReps": 12,
+              "suggestedMinReps": 8,
+              "suggestedSets": 3,
+              "trackingModeRaw": "weightReps",
+              "weightIncrement": 5
+            },
+            {
+              "createdAt": "2026-12-05T12:00:00Z",
+              "id": "DE1B2A71-5413-4EA0-9F2B-C97820BF8ACA",
+              "isOptional": false,
+              "maxReps": 12,
+              "minReps": 8,
+              "name": "Hammer Curl",
+              "notes": "",
+              "order": 6,
+              "prescribedSets": 3,
+              "primaryMuscleRaw": "biceps",
+              "restSeconds": 60,
+              "secondaryMusclesRaw": [
+                "forearms"
+              ],
+              "startingWeight": 10,
+              "suggestedMaxReps": 12,
+              "suggestedMinReps": 8,
+              "suggestedSets": 3,
+              "trackingModeRaw": "weightReps",
+              "weightIncrement": 10
+            },
+            {
+              "createdAt": "2026-12-05T12:00:00Z",
+              "durationIncrementSeconds": 300,
+              "id": "3637D4D2-203F-42C4-9861-9022A5B0A9F4",
+              "isOptional": false,
+              "name": "Cardio",
+              "notes": "",
+              "order": 7,
+              "primaryMuscleRaw": "cardiovascular",
+              "secondaryMusclesRaw": [],
+              "targetDistance": 1,
+              "targetDurationSeconds": 600,
+              "trackingModeRaw": "cardio"
+            }
+          ],
+          "id": "8DC08029-A6EA-4F74-80B0-F347EDB19578",
+          "name": "Back & Biceps",
+          "notes": "",
+          "order": 0
+        },
+        {
+          "assignedWeekdays": [],
+          "category": "Legs",
+          "createdAt": "2026-12-05T12:00:00Z",
+          "exercises": [
+            {
+              "createdAt": "2026-12-05T12:00:00Z",
+              "id": "84D28040-1E10-4F07-BD8E-AE60088A6F97",
+              "isOptional": false,
+              "maxReps": 20,
+              "minReps": 12,
+              "name": "Free Squat",
+              "notes": "",
+              "order": 0,
+              "prescribedSets": 3,
+              "primaryMuscleRaw": "quads",
+              "restSeconds": 60,
+              "secondaryMusclesRaw": [
+                "glutes"
+              ],
+              "suggestedMaxReps": 20,
+              "suggestedMinReps": 12,
+              "suggestedSets": 3,
+              "trackingModeRaw": "bodyweightReps"
+            },
+            {
+              "createdAt": "2026-12-05T12:00:00Z",
+              "id": "39B61060-16EF-4957-9B94-0D83060DC0CA",
+              "isOptional": false,
+              "maxReps": 10,
+              "minReps": 6,
+              "name": "Weighted Squat",
+              "notes": "",
+              "order": 1,
+              "prescribedSets": 3,
+              "primaryMuscleRaw": "quads",
+              "restSeconds": 90,
+              "secondaryMusclesRaw": [
+                "glutes",
+                "hamstrings",
+                "lowerBack"
+              ],
+              "startingWeight": 20,
+              "suggestedMaxReps": 10,
+              "suggestedMinReps": 6,
+              "suggestedSets": 3,
+              "trackingModeRaw": "weightReps",
+              "weightIncrement": 2.5
+            },
+            {
+              "createdAt": "2026-12-05T12:00:00Z",
+              "id": "36FA6C93-802B-4894-8F26-0FAE46F8E813",
+              "isOptional": false,
+              "maxReps": 12,
+              "minReps": 8,
+              "name": "Leg Press",
+              "notes": "",
+              "order": 2,
+              "prescribedSets": 3,
+              "primaryMuscleRaw": "quads",
+              "restSeconds": 90,
+              "secondaryMusclesRaw": [
+                "glutes",
+                "hamstrings"
+              ],
+              "startingWeight": 40,
+              "suggestedMaxReps": 12,
+              "suggestedMinReps": 8,
+              "suggestedSets": 3,
+              "trackingModeRaw": "weightReps",
+              "weightIncrement": 2.5
+            },
+            {
+              "createdAt": "2026-12-08T12:45:00Z",
+              "id": "F1D8507C-DD80-4480-BC79-EA49F7692666",
+              "isOptional": false,
+              "maxReps": 12,
+              "minReps": 8,
+              "name": "Leg extensions",
+              "notes": "",
+              "order": 3,
+              "prescribedSets": 3,
+              "primaryMuscleRaw": "quads",
+              "restSeconds": 120,
+              "secondaryMusclesRaw": [],
+              "startingWeight": 30,
+              "trackingModeRaw": "weightReps",
+              "weightIncrement": 2.5
+            },
+            {
+              "createdAt": "2026-12-05T12:00:00Z",
+              "id": "DEA2BE6C-97DC-4707-A1AA-AF35D1D67FA5",
+              "isOptional": false,
+              "maxReps": 15,
+              "minReps": 10,
+              "name": "Leg Curl",
+              "notes": "",
+              "order": 4,
+              "prescribedSets": 3,
+              "primaryMuscleRaw": "hamstrings",
+              "restSeconds": 60,
+              "secondaryMusclesRaw": [
+                "calves"
+              ],
+              "startingWeight": 15,
+              "suggestedMaxReps": 15,
+              "suggestedMinReps": 10,
+              "suggestedSets": 3,
+              "trackingModeRaw": "weightReps",
+              "weightIncrement": 2.5
+            },
+            {
+              "createdAt": "2026-12-05T12:00:00Z",
+              "id": "1FC45C3B-5D86-44AA-85D2-CBE1DEE370D6",
+              "isOptional": false,
+              "maxReps": 15,
+              "minReps": 10,
+              "name": "Hip Abduction",
+              "notes": "",
+              "order": 5,
+              "prescribedSets": 3,
+              "primaryMuscleRaw": "abductors",
+              "restSeconds": 60,
+              "secondaryMusclesRaw": [
+                "glutes"
+              ],
+              "startingWeight": 25,
+              "suggestedMaxReps": 15,
+              "suggestedMinReps": 10,
+              "suggestedSets": 3,
+              "trackingModeRaw": "weightReps",
+              "weightIncrement": 2.5
+            },
+            {
+              "createdAt": "2026-12-05T12:00:00Z",
+              "id": "830C9A8B-ECC1-4D26-8CCA-6172E7CE9789",
+              "isOptional": false,
+              "maxReps": 20,
+              "minReps": 12,
+              "name": "Calf Raises",
+              "notes": "",
+              "order": 6,
+              "prescribedSets": 3,
+              "primaryMuscleRaw": "calves",
+              "restSeconds": 60,
+              "secondaryMusclesRaw": [],
+              "startingWeight": 20,
+              "suggestedMaxReps": 20,
+              "suggestedMinReps": 12,
+              "suggestedSets": 3,
+              "trackingModeRaw": "weightReps",
+              "weightIncrement": 2.5
+            },
+            {
+              "createdAt": "2026-12-05T12:00:00Z",
+              "durationIncrementSeconds": 300,
+              "id": "C583E459-95F3-43D4-9107-AA52460D7AAA",
+              "isOptional": false,
+              "name": "Cardio",
+              "notes": "",
+              "order": 7,
+              "primaryMuscleRaw": "cardiovascular",
+              "secondaryMusclesRaw": [],
+              "targetDurationSeconds": 600,
+              "trackingModeRaw": "cardio"
+            }
+          ],
+          "id": "FA036D82-49E0-4CE4-A5C9-F406FDC7D72A",
+          "name": "Legs",
+          "notes": "",
+          "order": 1
+        },
+        {
+          "assignedWeekdays": [],
+          "category": "Chest / Triceps",
+          "createdAt": "2026-12-05T12:00:00Z",
+          "exercises": [
+            {
+              "createdAt": "2026-12-05T12:00:00Z",
+              "id": "E87103F9-FE0C-4F9B-A963-0F5A6AEE895C",
+              "isOptional": false,
+              "maxReps": 15,
+              "minReps": 8,
+              "name": "Push-ups",
+              "notes": "",
+              "order": 0,
+              "prescribedSets": 3,
+              "primaryMuscleRaw": "chest",
+              "restSeconds": 60,
+              "secondaryMusclesRaw": [
+                "triceps",
+                "frontDelts"
+              ],
+              "suggestedMaxReps": 15,
+              "suggestedMinReps": 8,
+              "suggestedSets": 3,
+              "trackingModeRaw": "bodyweightReps"
+            },
+            {
+              "createdAt": "2026-12-05T12:00:00Z",
+              "id": "14B1C140-C609-4A05-90C3-481675C14E73",
+              "isOptional": false,
+              "maxReps": 12,
+              "minReps": 8,
+              "name": "Incline Dumbbell Press",
+              "notes": "",
+              "order": 1,
+              "prescribedSets": 3,
+              "primaryMuscleRaw": "chest",
+              "restSeconds": 90,
+              "secondaryMusclesRaw": [
+                "frontDelts",
+                "triceps"
+              ],
+              "startingWeight": 10,
+              "suggestedMaxReps": 12,
+              "suggestedMinReps": 8,
+              "suggestedSets": 3,
+              "trackingModeRaw": "weightReps",
+              "weightIncrement": 1
+            },
+            {
+              "createdAt": "2026-12-05T12:00:00Z",
+              "id": "0D716649-AE85-4BCE-93D3-0B1CAD44B588",
+              "isOptional": false,
+              "maxReps": 15,
+              "minReps": 10,
+              "name": "Pec Deck Fly",
+              "notes": "",
+              "order": 2,
+              "prescribedSets": 3,
+              "primaryMuscleRaw": "chest",
+              "restSeconds": 60,
+              "secondaryMusclesRaw": [
+                "frontDelts"
+              ],
+              "startingWeight": 20,
+              "suggestedMaxReps": 15,
+              "suggestedMinReps": 10,
+              "suggestedSets": 3,
+              "trackingModeRaw": "weightReps",
+              "weightIncrement": 2.5
+            },
+            {
+              "createdAt": "2026-12-05T12:00:00Z",
+              "id": "DFD0D374-DE45-45EB-B6CF-CE9B445AF362",
+              "isOptional": false,
+              "maxReps": 10,
+              "minReps": 6,
+              "name": "Flat Bench Press",
+              "notes": "",
+              "order": 3,
+              "prescribedSets": 3,
+              "primaryMuscleRaw": "chest",
+              "restSeconds": 90,
+              "secondaryMusclesRaw": [
+                "triceps",
+                "frontDelts"
+              ],
+              "startingWeight": 30,
+              "suggestedMaxReps": 10,
+              "suggestedMinReps": 6,
+              "suggestedSets": 3,
+              "trackingModeRaw": "weightReps",
+              "weightIncrement": 2.5
+            },
+            {
+              "createdAt": "2026-12-05T12:00:00Z",
+              "id": "5E51385D-9AE4-42A6-BCF6-EDCBEC1D5149",
+              "isOptional": false,
+              "maxReps": 15,
+              "minReps": 10,
+              "name": "Cable Tricep Pushdown",
+              "notes": "",
+              "order": 4,
+              "prescribedSets": 3,
+              "primaryMuscleRaw": "triceps",
+              "restSeconds": 60,
+              "secondaryMusclesRaw": [],
+              "startingWeight": 15,
+              "suggestedMaxReps": 15,
+              "suggestedMinReps": 10,
+              "suggestedSets": 3,
+              "trackingModeRaw": "weightReps",
+              "weightIncrement": 2.5
+            },
+            {
+              "createdAt": "2026-12-05T12:00:00Z",
+              "id": "B8EB6696-8685-42BB-9D73-A0F7E1BBE546",
+              "isOptional": false,
+              "maxReps": 12,
+              "minReps": 8,
+              "name": "Two-Arm Dumbbell Extension",
+              "notes": "",
+              "order": 5,
+              "prescribedSets": 3,
+              "primaryMuscleRaw": "triceps",
+              "restSeconds": 60,
+              "secondaryMusclesRaw": [],
+              "startingWeight": 10,
+              "suggestedMaxReps": 12,
+              "suggestedMinReps": 8,
+              "suggestedSets": 3,
+              "trackingModeRaw": "weightReps",
+              "weightIncrement": 1
+            },
+            {
+              "createdAt": "2026-12-05T12:00:00Z",
+              "id": "8386031E-E0A2-4DA9-A06C-9F2CCF6705D7",
+              "isOptional": false,
+              "maxReps": 15,
+              "minReps": 8,
+              "name": "Bench Dips",
+              "notes": "",
+              "order": 6,
+              "prescribedSets": 3,
+              "primaryMuscleRaw": "triceps",
+              "restSeconds": 60,
+              "secondaryMusclesRaw": [
+                "chest",
+                "frontDelts"
+              ],
+              "suggestedMaxReps": 15,
+              "suggestedMinReps": 8,
+              "suggestedSets": 3,
+              "trackingModeRaw": "bodyweightReps"
+            }
+          ],
+          "id": "E78E468F-913F-4E23-84CE-63A3AE4A1087",
+          "name": "Chest & Triceps",
+          "notes": "",
+          "order": 2
+        },
+        {
+          "assignedWeekdays": [],
+          "category": "Shoulders / Traps",
+          "createdAt": "2026-12-05T12:00:00Z",
+          "exercises": [
+            {
+              "createdAt": "2026-12-05T12:00:00Z",
+              "id": "896DEEFD-C8B6-4242-B6B9-D9FABD816B10",
+              "isOptional": false,
+              "maxReps": 12,
+              "minReps": 8,
+              "name": "Overhead Dumbbell Press",
+              "notes": "",
+              "order": 0,
+              "prescribedSets": 3,
+              "primaryMuscleRaw": "frontDelts",
+              "restSeconds": 90,
+              "secondaryMusclesRaw": [
+                "sideDelts",
+                "triceps"
+              ],
+              "startingWeight": 8,
+              "suggestedMaxReps": 12,
+              "suggestedMinReps": 8,
+              "suggestedSets": 3,
+              "trackingModeRaw": "weightReps",
+              "weightIncrement": 1
+            },
+            {
+              "createdAt": "2026-12-05T12:00:00Z",
+              "id": "AE07097E-6CCF-487D-9FF8-B61494DC5FC3",
+              "isOptional": false,
+              "maxReps": 15,
+              "minReps": 10,
+              "name": "Front Raises",
+              "notes": "",
+              "order": 1,
+              "prescribedSets": 3,
+              "primaryMuscleRaw": "frontDelts",
+              "restSeconds": 60,
+              "secondaryMusclesRaw": [],
+              "startingWeight": 4,
+              "suggestedMaxReps": 15,
+              "suggestedMinReps": 10,
+              "suggestedSets": 3,
+              "trackingModeRaw": "weightReps",
+              "weightIncrement": 1
+            },
+            {
+              "createdAt": "2026-12-05T12:00:00Z",
+              "id": "E2D08722-FCE1-474C-AC6A-47B047607982",
+              "isOptional": false,
+              "maxReps": 15,
+              "minReps": 10,
+              "name": "Rear Delt Fly",
+              "notes": "",
+              "order": 2,
+              "prescribedSets": 3,
+              "primaryMuscleRaw": "rearDelts",
+              "restSeconds": 60,
+              "secondaryMusclesRaw": [
+                "upperBack"
+              ],
+              "startingWeight": 4,
+              "suggestedMaxReps": 15,
+              "suggestedMinReps": 10,
+              "suggestedSets": 3,
+              "trackingModeRaw": "weightReps",
+              "weightIncrement": 1
+            },
+            {
+              "createdAt": "2026-12-05T12:00:00Z",
+              "id": "6E3AE0C0-2EF5-4658-A531-4A2F3A02CD60",
+              "isOptional": false,
+              "maxReps": 15,
+              "minReps": 10,
+              "name": "Lateral Raises",
+              "notes": "",
+              "order": 3,
+              "prescribedSets": 3,
+              "primaryMuscleRaw": "sideDelts",
+              "restSeconds": 60,
+              "secondaryMusclesRaw": [
+                "traps"
+              ],
+              "startingWeight": 4,
+              "suggestedMaxReps": 15,
+              "suggestedMinReps": 10,
+              "suggestedSets": 3,
+              "trackingModeRaw": "weightReps",
+              "weightIncrement": 1
+            },
+            {
+              "createdAt": "2026-12-05T12:00:00Z",
+              "id": "BB69B3FE-6AD2-45DD-A5ED-7B1669895DBF",
+              "isOptional": false,
+              "maxReps": 12,
+              "minReps": 8,
+              "name": "Shrugs",
+              "notes": "",
+              "order": 4,
+              "prescribedSets": 3,
+              "primaryMuscleRaw": "traps",
+              "restSeconds": 60,
+              "secondaryMusclesRaw": [
+                "forearms"
+              ],
+              "startingWeight": 15,
+              "suggestedMaxReps": 12,
+              "suggestedMinReps": 8,
+              "suggestedSets": 3,
+              "trackingModeRaw": "weightReps",
+              "weightIncrement": 2.5
+            },
+            {
+              "createdAt": "2026-12-05T12:00:00Z",
+              "durationIncrementSeconds": 300,
+              "id": "BBC9B338-CF2E-4402-846A-F136F8867357",
+              "isOptional": false,
+              "name": "Cardio",
+              "notes": "",
+              "order": 5,
+              "primaryMuscleRaw": "cardiovascular",
+              "secondaryMusclesRaw": [],
+              "targetDurationSeconds": 600,
+              "trackingModeRaw": "cardio"
+            }
+          ],
+          "id": "E8907C8A-197A-4A7A-8806-559504CBE4A0",
+          "name": "Shoulders",
+          "notes": "",
+          "order": 3
+        },
+        {
+          "assignedWeekdays": [],
+          "category": "Cardio / Abs / Obliques",
+          "createdAt": "2026-12-05T12:00:00Z",
+          "exercises": [
+            {
+              "createdAt": "2026-12-05T12:00:00Z",
+              "durationIncrementSeconds": 300,
+              "id": "45FE2E35-265C-4120-94B9-E883DE01473D",
+              "isOptional": false,
+              "name": "Cardio",
+              "notes": "",
+              "order": 0,
+              "primaryMuscleRaw": "cardiovascular",
+              "secondaryMusclesRaw": [],
+              "targetDurationSeconds": 900,
+              "trackingModeRaw": "cardio"
+            },
+            {
+              "createdAt": "2026-12-05T12:00:00Z",
+              "id": "33762894-3BEE-43AD-8411-AFC4CB3DA113",
+              "isOptional": false,
+              "maxReps": 20,
+              "minReps": 12,
+              "name": "Abs",
+              "notes": "",
+              "order": 1,
+              "prescribedSets": 3,
+              "primaryMuscleRaw": "abs",
+              "restSeconds": 60,
+              "secondaryMusclesRaw": [],
+              "suggestedMaxReps": 20,
+              "suggestedMinReps": 12,
+              "suggestedSets": 3,
+              "trackingModeRaw": "bodyweightReps"
+            },
+            {
+              "createdAt": "2026-12-05T12:00:00Z",
+              "id": "FB2A1D66-ACDC-436C-92E3-C97EF1112588",
+              "isOptional": false,
+              "maxReps": 20,
+              "minReps": 12,
+              "name": "Side / Oblique Exercises",
+              "notes": "",
+              "order": 2,
+              "prescribedSets": 3,
+              "primaryMuscleRaw": "obliques",
+              "restSeconds": 60,
+              "secondaryMusclesRaw": [
+                "abs"
+              ],
+              "suggestedMaxReps": 20,
+              "suggestedMinReps": 12,
+              "suggestedSets": 3,
+              "trackingModeRaw": "bodyweightReps"
+            }
+          ],
+          "id": "FCFD13A0-5171-49CA-B689-D12006F2F33E",
+          "name": "Cardio & Core",
+          "notes": "",
+          "order": 4
+        }
+      ]
+    }
+  ],
+  "sessions": [
+    {
+      "completedAt": "2026-12-07T12:25:00Z",
+      "id": "BAE2A756-B543-4C3B-A869-5B030B255662",
+      "logs": [
+        {
+          "coachNote": "First session: 3 sets of 8–12 reps.",
+          "date": "2026-12-07T12:00:00Z",
+          "exerciseNameSnapshot": "Lat Pulldown",
+          "id": "D515F616-91BC-4613-87EC-792EDBE1D943",
+          "lastSummary": "",
+          "notes": "",
+          "order": 0,
+          "sets": [
+            {
+              "id": "D8716BB6-751E-4134-92EB-817D49CA8537",
+              "index": 0,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 13,
+              "weight": 40
+            },
+            {
+              "id": "3103E0E3-BEED-4B62-9299-808218D9CE54",
+              "index": 1,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 12,
+              "weight": 45
+            },
+            {
+              "id": "4E3BDA3A-BA4C-4101-ADE6-D3DD75CD33C3",
+              "index": 2,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 8,
+              "weight": 50
+            }
+          ],
+          "skipped": false,
+          "templateExerciseID": "E9CB96CB-0213-4E6E-95F6-7E9831953DDC",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "First session: 3 sets of 8–12 reps.",
+          "date": "2026-12-07T12:00:00Z",
+          "exerciseNameSnapshot": "Seated Cable Row",
+          "id": "DBCE735A-5713-4C9F-8A1B-89B243FACF30",
+          "lastSummary": "",
+          "notes": "",
+          "order": 1,
+          "sets": [
+            {
+              "id": "04DC729D-8AA8-41D9-B918-4B6E13BD4765",
+              "index": 0,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 14,
+              "weight": 30
+            },
+            {
+              "id": "B50522EE-0461-49D8-B15C-33C98714C41E",
+              "index": 1,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 9,
+              "weight": 40
+            },
+            {
+              "id": "E8977428-2AF3-4317-880B-E06C9425B9DF",
+              "index": 2,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 9,
+              "weight": 40
+            }
+          ],
+          "skipped": false,
+          "templateExerciseID": "A9767B33-0FC8-4413-9624-92042EFFA8DA",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "First session: 3 sets of 8–12 reps.",
+          "date": "2026-12-07T12:00:00Z",
+          "exerciseNameSnapshot": "One-Arm Dumbbell Row",
+          "id": "6FF35538-A28F-4E1C-B075-1D663E81E4A6",
+          "lastSummary": "",
+          "notes": "",
+          "order": 2,
+          "sets": [
+            {
+              "id": "CD7F12D0-4841-42BC-B04C-F1F88CCBFEBB",
+              "index": 0,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 15,
+              "weight": 10
+            },
+            {
+              "id": "BEDCD443-0822-4391-B4B1-FBE8F0680E72",
+              "index": 1,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 12,
+              "weight": 12.5
+            },
+            {
+              "id": "05EBAFAF-D318-4A38-A3FA-90870CA8CB42",
+              "index": 2,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 9,
+              "weight": 15
+            }
+          ],
+          "skipped": false,
+          "templateExerciseID": "C945201C-B679-404F-97DA-4CD9349F315A",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "First session: 3 sets of 10–15 reps.",
+          "date": "2026-12-07T12:00:00Z",
+          "exerciseNameSnapshot": "Straight-Arm Pulldown",
+          "id": "05606938-725B-4894-8082-99111FA4491D",
+          "lastSummary": "",
+          "notes": "",
+          "order": 3,
+          "sets": [],
+          "skipped": true,
+          "templateExerciseID": "D4C22A64-1FD0-4498-B88B-A3C836EB499C",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "First session: 3 sets of 10–15 reps.",
+          "date": "2026-12-07T12:00:00Z",
+          "exerciseNameSnapshot": "Cable Bicep Curl",
+          "id": "36A3D226-D17A-4FB5-AC91-710996AF9352",
+          "lastSummary": "",
+          "notes": "",
+          "order": 4,
+          "sets": [],
+          "skipped": true,
+          "templateExerciseID": "8B3918D8-E9D7-4C63-9532-AF979767B16D",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "First session: 3 sets of 8–12 reps.",
+          "date": "2026-12-07T12:00:00Z",
+          "exerciseNameSnapshot": "Preacher Curl",
+          "id": "7E8A3F56-C633-41C6-853A-76D8AB5965B1",
+          "lastSummary": "",
+          "notes": "",
+          "order": 5,
+          "sets": [],
+          "skipped": true,
+          "templateExerciseID": "156EB143-D093-4F3D-8DC7-31D8F5B98BCA",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "First session: 3 sets of 8–12 reps.",
+          "date": "2026-12-07T12:00:00Z",
+          "exerciseNameSnapshot": "Hammer Curl",
+          "id": "CC433A1E-2CC7-4139-83FA-79A57C108C33",
+          "lastSummary": "",
+          "notes": "",
+          "order": 6,
+          "sets": [],
+          "skipped": true,
+          "templateExerciseID": "DE1B2A71-5413-4EA0-9F2B-C97820BF8ACA",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "First session: 10 min, 1 km.",
+          "date": "2026-12-07T12:00:00Z",
+          "exerciseNameSnapshot": "Cardio",
+          "id": "FFBF3A21-EC6D-4CCC-903C-A3ADF98C87B8",
+          "lastSummary": "",
+          "notes": "",
+          "order": 7,
+          "sets": [],
+          "skipped": true,
+          "templateExerciseID": "3637D4D2-203F-42C4-9861-9022A5B0A9F4",
+          "trackingModeRaw": "cardio"
+        }
+      ],
+      "notes": "",
+      "startedAt": "2026-12-07T12:00:00Z",
+      "templateID": "8DC08029-A6EA-4F74-80B0-F347EDB19578",
+      "templateNameSnapshot": "Back & Biceps",
+      "templateOrderSnapshot": 0
+    },
+    {
+      "completedAt": "2026-12-07T12:40:00Z",
+      "id": "062EEE9E-4E13-49C9-A286-ABA8F856D0E9",
+      "logs": [
+        {
+          "coachNote": "Repeat 50 and reach 8 reps on all 3 sets.",
+          "date": "2026-12-07T12:30:00Z",
+          "exerciseNameSnapshot": "Lat Pulldown",
+          "id": "E77A57E1-A55D-423C-8892-CCA6DF362FEC",
+          "lastSummary": "40×13, 45×12, 50×8 · 7 Dec",
+          "notes": "",
+          "order": 0,
+          "sets": [],
+          "skipped": true,
+          "templateExerciseID": "E9CB96CB-0213-4E6E-95F6-7E9831953DDC",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "Repeat 40 and reach 8 reps on all 3 sets.",
+          "date": "2026-12-07T12:30:00Z",
+          "exerciseNameSnapshot": "Seated Cable Row",
+          "id": "A3D420AF-887B-459D-9180-12ED12541CDF",
+          "lastSummary": "30×14, 40×9, 40×9 · 7 Dec",
+          "notes": "",
+          "order": 1,
+          "sets": [],
+          "skipped": true,
+          "templateExerciseID": "A9767B33-0FC8-4413-9624-92042EFFA8DA",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "Repeat 15 and reach 8 reps on all 3 sets.",
+          "date": "2026-12-07T12:30:00Z",
+          "exerciseNameSnapshot": "One-Arm Dumbbell Row",
+          "id": "66724922-A6EC-451D-AC8B-3150559098D6",
+          "lastSummary": "10×15, 12.5×12, 15×9 · 7 Dec",
+          "notes": "",
+          "order": 2,
+          "sets": [],
+          "skipped": true,
+          "templateExerciseID": "C945201C-B679-404F-97DA-4CD9349F315A",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "First session: 3 sets of 10–15 reps.",
+          "date": "2026-12-07T12:30:00Z",
+          "exerciseNameSnapshot": "Straight-Arm Pulldown",
+          "id": "7B7B152E-607B-4E1A-AD9C-7D83673E2483",
+          "lastSummary": "",
+          "notes": "",
+          "order": 3,
+          "sets": [
+            {
+              "id": "384EAF0F-230C-4B48-BDE4-B7528F7F7019",
+              "index": 0,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 15,
+              "weight": 20
+            },
+            {
+              "id": "519452A7-E692-4551-8ED6-FFA4AC1EC70F",
+              "index": 1,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 7,
+              "weight": 25
+            },
+            {
+              "id": "2E667491-2879-4E3B-B968-B358E5148082",
+              "index": 2,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 8,
+              "weight": 22.5
+            }
+          ],
+          "skipped": false,
+          "templateExerciseID": "D4C22A64-1FD0-4498-B88B-A3C836EB499C",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "First session: 3 sets of 10–15 reps.",
+          "date": "2026-12-07T12:30:00Z",
+          "exerciseNameSnapshot": "Cable Bicep Curl",
+          "id": "ED5E114F-A7B2-4C42-BD09-0FA51CD68D67",
+          "lastSummary": "",
+          "notes": "",
+          "order": 4,
+          "sets": [
+            {
+              "id": "73423732-5DDC-4D13-9C2D-52FA51387847",
+              "index": 0,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 15,
+              "weight": 20
+            }
+          ],
+          "skipped": false,
+          "templateExerciseID": "8B3918D8-E9D7-4C63-9532-AF979767B16D",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "First session: 3 sets of 8–12 reps.",
+          "date": "2026-12-07T12:30:00Z",
+          "exerciseNameSnapshot": "Preacher Curl",
+          "id": "F0071E6F-2E1F-4FDC-98DD-6AEAFA6D3DAE",
+          "lastSummary": "",
+          "notes": "",
+          "order": 5,
+          "sets": [],
+          "skipped": true,
+          "templateExerciseID": "156EB143-D093-4F3D-8DC7-31D8F5B98BCA",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "First session: 3 sets of 8–12 reps.",
+          "date": "2026-12-07T12:30:00Z",
+          "exerciseNameSnapshot": "Hammer Curl",
+          "id": "6C906787-F371-41E4-B432-B1B1091F8E64",
+          "lastSummary": "",
+          "notes": "",
+          "order": 6,
+          "sets": [],
+          "skipped": true,
+          "templateExerciseID": "DE1B2A71-5413-4EA0-9F2B-C97820BF8ACA",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "First session: 10 min, 1 km.",
+          "date": "2026-12-07T12:30:00Z",
+          "exerciseNameSnapshot": "Cardio",
+          "id": "6AEC2F20-F2CA-4295-B59B-07CA3EDD88E4",
+          "lastSummary": "",
+          "notes": "",
+          "order": 7,
+          "sets": [],
+          "skipped": true,
+          "templateExerciseID": "3637D4D2-203F-42C4-9861-9022A5B0A9F4",
+          "trackingModeRaw": "cardio"
+        }
+      ],
+      "notes": "",
+      "startedAt": "2026-12-07T12:30:00Z",
+      "templateID": "8DC08029-A6EA-4F74-80B0-F347EDB19578",
+      "templateNameSnapshot": "Back & Biceps",
+      "templateOrderSnapshot": 0
+    },
+    {
+      "completedAt": "2026-12-07T12:55:00Z",
+      "id": "0AF4A263-144A-4C5C-8D84-C2AA38EA412B",
+      "logs": [
+        {
+          "coachNote": "Repeat 50 and reach 8 reps on all 3 sets.",
+          "date": "2026-12-07T12:45:00Z",
+          "exerciseNameSnapshot": "Lat Pulldown",
+          "id": "EE1CB802-0449-4B5E-B2EB-5D735346FF9F",
+          "lastSummary": "40×13, 45×12, 50×8 · 7 Dec",
+          "notes": "",
+          "order": 0,
+          "sets": [],
+          "skipped": true,
+          "templateExerciseID": "E9CB96CB-0213-4E6E-95F6-7E9831953DDC",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "Repeat 40 and reach 8 reps on all 3 sets.",
+          "date": "2026-12-07T12:45:00Z",
+          "exerciseNameSnapshot": "Seated Cable Row",
+          "id": "DDAB3C5D-FD76-4C87-AF7C-1AE13979A690",
+          "lastSummary": "30×14, 40×9, 40×9 · 7 Dec",
+          "notes": "",
+          "order": 1,
+          "sets": [],
+          "skipped": true,
+          "templateExerciseID": "A9767B33-0FC8-4413-9624-92042EFFA8DA",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "Repeat 15 and reach 8 reps on all 3 sets.",
+          "date": "2026-12-07T12:45:00Z",
+          "exerciseNameSnapshot": "One-Arm Dumbbell Row",
+          "id": "42CD179B-A37F-4ABB-82A9-9B3D953752E2",
+          "lastSummary": "10×15, 12.5×12, 15×9 · 7 Dec",
+          "notes": "",
+          "order": 2,
+          "sets": [],
+          "skipped": true,
+          "templateExerciseID": "C945201C-B679-404F-97DA-4CD9349F315A",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "Repeat 25 and reach 10 reps on all 3 sets.",
+          "date": "2026-12-07T12:45:00Z",
+          "exerciseNameSnapshot": "Straight-Arm Pulldown",
+          "id": "8F622F96-568C-4A3F-9A9B-3ACFE482B15B",
+          "lastSummary": "20×15, 25×7, 22.5×8 · 7 Dec",
+          "notes": "",
+          "order": 3,
+          "sets": [],
+          "skipped": true,
+          "templateExerciseID": "D4C22A64-1FD0-4498-B88B-A3C836EB499C",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "Repeat 20 and reach 10 reps on all 3 sets.",
+          "date": "2026-12-07T12:45:00Z",
+          "exerciseNameSnapshot": "Cable Bicep Curl",
+          "id": "A5558495-8765-4BD8-8130-658FE8366366",
+          "lastSummary": "20×15 · 7 Dec",
+          "notes": "",
+          "order": 4,
+          "sets": [
+            {
+              "id": "7417647F-2160-4AB8-B3F9-74409E7E9F8C",
+              "index": 1,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 11,
+              "weight": 30
+            },
+            {
+              "id": "7672D1D3-15D3-43D5-B3E6-165CAFD63A62",
+              "index": 2,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 9,
+              "weight": 30
+            }
+          ],
+          "skipped": false,
+          "templateExerciseID": "8B3918D8-E9D7-4C63-9532-AF979767B16D",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "First session: 3 sets of 8–12 reps.",
+          "date": "2026-12-07T12:45:00Z",
+          "exerciseNameSnapshot": "Preacher Curl",
+          "id": "39AE50FC-04EB-40B4-9EB9-3627E9AF6AF3",
+          "lastSummary": "",
+          "notes": "",
+          "order": 5,
+          "sets": [],
+          "skipped": true,
+          "templateExerciseID": "156EB143-D093-4F3D-8DC7-31D8F5B98BCA",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "First session: 3 sets of 8–12 reps.",
+          "date": "2026-12-07T12:45:00Z",
+          "exerciseNameSnapshot": "Hammer Curl",
+          "id": "80A8D54D-C425-4B7D-8BA1-1318AC7E1B19",
+          "lastSummary": "",
+          "notes": "",
+          "order": 6,
+          "sets": [],
+          "skipped": true,
+          "templateExerciseID": "DE1B2A71-5413-4EA0-9F2B-C97820BF8ACA",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "First session: 10 min, 1 km.",
+          "date": "2026-12-07T12:45:00Z",
+          "exerciseNameSnapshot": "Cardio",
+          "id": "81242782-1581-471B-BC8B-8FE2EB6668EE",
+          "lastSummary": "",
+          "notes": "",
+          "order": 7,
+          "sets": [],
+          "skipped": true,
+          "templateExerciseID": "3637D4D2-203F-42C4-9861-9022A5B0A9F4",
+          "trackingModeRaw": "cardio"
+        }
+      ],
+      "notes": "",
+      "startedAt": "2026-12-07T12:45:00Z",
+      "templateID": "8DC08029-A6EA-4F74-80B0-F347EDB19578",
+      "templateNameSnapshot": "Back & Biceps",
+      "templateOrderSnapshot": 0
+    },
+    {
+      "completedAt": "2026-12-07T13:30:00Z",
+      "id": "913360A9-D071-43ED-A7BE-930D89701FCA",
+      "logs": [
+        {
+          "coachNote": "Repeat 50 and reach 8 reps on all 3 sets.",
+          "date": "2026-12-07T13:00:00Z",
+          "exerciseNameSnapshot": "Lat Pulldown",
+          "id": "37E2BFD2-3081-402E-8C18-1F64482A7C23",
+          "lastSummary": "40×13, 45×12, 50×8 · 7 Dec",
+          "notes": "",
+          "order": 0,
+          "sets": [],
+          "skipped": true,
+          "templateExerciseID": "E9CB96CB-0213-4E6E-95F6-7E9831953DDC",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "Repeat 40 and reach 8 reps on all 3 sets.",
+          "date": "2026-12-07T13:00:00Z",
+          "exerciseNameSnapshot": "Seated Cable Row",
+          "id": "39CF1BD1-9D27-4241-B9A9-4CEE6270B0E4",
+          "lastSummary": "30×14, 40×9, 40×9 · 7 Dec",
+          "notes": "",
+          "order": 1,
+          "sets": [],
+          "skipped": true,
+          "templateExerciseID": "A9767B33-0FC8-4413-9624-92042EFFA8DA",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "Repeat 15 and reach 8 reps on all 3 sets.",
+          "date": "2026-12-07T13:00:00Z",
+          "exerciseNameSnapshot": "One-Arm Dumbbell Row",
+          "id": "B47537F0-D5F3-4AFA-AD30-84D71E8144F9",
+          "lastSummary": "10×15, 12.5×12, 15×9 · 7 Dec",
+          "notes": "",
+          "order": 2,
+          "sets": [],
+          "skipped": true,
+          "templateExerciseID": "C945201C-B679-404F-97DA-4CD9349F315A",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "Repeat 25 and reach 10 reps on all 3 sets.",
+          "date": "2026-12-07T13:00:00Z",
+          "exerciseNameSnapshot": "Straight-Arm Pulldown",
+          "id": "10CA5F35-892A-4364-81DD-2ACFEFF05F7D",
+          "lastSummary": "20×15, 25×7, 22.5×8 · 7 Dec",
+          "notes": "",
+          "order": 3,
+          "sets": [],
+          "skipped": true,
+          "templateExerciseID": "D4C22A64-1FD0-4498-B88B-A3C836EB499C",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "Repeat 30 and reach 10 reps on all 3 sets.",
+          "date": "2026-12-07T13:00:00Z",
+          "exerciseNameSnapshot": "Cable Bicep Curl",
+          "id": "1F748657-FF80-4BB5-91F5-AE617E4F61CD",
+          "lastSummary": "30×11, 30×9 · 7 Dec",
+          "notes": "",
+          "order": 4,
+          "sets": [],
+          "skipped": true,
+          "templateExerciseID": "8B3918D8-E9D7-4C63-9532-AF979767B16D",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "First session: 3 sets of 8–12 reps.",
+          "date": "2026-12-07T13:00:00Z",
+          "exerciseNameSnapshot": "Preacher Curl",
+          "id": "EEFD5BAD-3D57-4C7E-83E6-532FF82C20A9",
+          "lastSummary": "",
+          "notes": "",
+          "order": 5,
+          "sets": [
+            {
+              "id": "2D25356D-F45F-4558-A53C-0D436557DA7A",
+              "index": 0,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 8,
+              "weight": 15
+            },
+            {
+              "id": "5E79176B-ED95-4B46-9CAB-4D77D634A62C",
+              "index": 1,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 7,
+              "weight": 12.5
+            },
+            {
+              "id": "AE7FF855-BC15-4827-BEFB-0AA7A52F7252",
+              "index": 2,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 9,
+              "weight": 10
+            }
+          ],
+          "skipped": false,
+          "templateExerciseID": "156EB143-D093-4F3D-8DC7-31D8F5B98BCA",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "First session: 3 sets of 8–12 reps.",
+          "date": "2026-12-07T13:00:00Z",
+          "exerciseNameSnapshot": "Hammer Curl",
+          "id": "A97F2132-CCE0-4BD1-8DB9-187BCB33F6FA",
+          "lastSummary": "",
+          "notes": "",
+          "order": 6,
+          "sets": [
+            {
+              "id": "8A834595-42F8-43A1-BAB6-8B8FD5B0018D",
+              "index": 0,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 12,
+              "weight": 6
+            },
+            {
+              "id": "657526BE-150D-4029-830E-2C1BC3CC547C",
+              "index": 1,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 10,
+              "weight": 8
+            },
+            {
+              "id": "3193041F-314A-480C-B111-E419B3CA971C",
+              "index": 2,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 12,
+              "weight": 8
+            }
+          ],
+          "skipped": false,
+          "templateExerciseID": "DE1B2A71-5413-4EA0-9F2B-C97820BF8ACA",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "First session: 10 min, 1 km.",
+          "date": "2026-12-07T13:00:00Z",
+          "exerciseNameSnapshot": "Cardio",
+          "id": "5CCA2B2A-D0B1-4AE7-931E-832DC32CFC7C",
+          "lastSummary": "",
+          "notes": "",
+          "order": 7,
+          "sets": [
+            {
+              "calories": 189,
+              "distance": 1,
+              "durationSeconds": 900,
+              "id": "D7124023-2D70-4113-9955-1613DB29173F",
+              "index": 0,
+              "isCompleted": true,
+              "isWarmup": false
+            }
+          ],
+          "skipped": false,
+          "templateExerciseID": "3637D4D2-203F-42C4-9861-9022A5B0A9F4",
+          "trackingModeRaw": "cardio"
+        }
+      ],
+      "notes": "",
+      "startedAt": "2026-12-07T13:00:00Z",
+      "templateID": "8DC08029-A6EA-4F74-80B0-F347EDB19578",
+      "templateNameSnapshot": "Back & Biceps",
+      "templateOrderSnapshot": 0
+    },
+    {
+      "completedAt": "2026-12-08T12:50:00Z",
+      "id": "F4BBA7E6-FBCA-4057-AF85-AF4E30C53A35",
+      "logs": [
+        {
+          "coachNote": "First session: 3 sets of 12–20 reps.",
+          "date": "2026-12-08T12:00:00Z",
+          "exerciseNameSnapshot": "Free Squat",
+          "id": "A84845DA-770C-4DC7-9897-370D9127B3AC",
+          "lastSummary": "",
+          "notes": "",
+          "order": 0,
+          "sets": [
+            {
+              "id": "44302BB6-BA32-423D-805C-4AC3AAE60220",
+              "index": 0,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 12,
+              "weight": 0
+            },
+            {
+              "id": "9DB94358-EA03-4909-B656-0E27F24D0068",
+              "index": 1,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 12,
+              "weight": 0
+            },
+            {
+              "id": "59BE17D1-2B58-40B6-8137-26C47F0BC77D",
+              "index": 2,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 12,
+              "weight": 0
+            },
+            {
+              "id": "4C945AA2-4BE8-4AEA-8AE7-9A446D79DB03",
+              "index": 3,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 12,
+              "weight": 0
+            }
+          ],
+          "skipped": false,
+          "templateExerciseID": "84D28040-1E10-4F07-BD8E-AE60088A6F97",
+          "trackingModeRaw": "bodyweightReps"
+        },
+        {
+          "coachNote": "First session: 3 sets of 6–10 reps.",
+          "date": "2026-12-08T12:00:00Z",
+          "exerciseNameSnapshot": "Weighted Squat",
+          "id": "ADF32448-5C7C-4355-9608-1691769E3949",
+          "lastSummary": "",
+          "notes": "",
+          "order": 1,
+          "sets": [
+            {
+              "id": "A81D6AD8-5CB5-4DDE-8C96-5ED09B3A586B",
+              "index": 0,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 12,
+              "weight": 40
+            },
+            {
+              "id": "29EF4530-C1DC-4736-B532-6D24832CA259",
+              "index": 1,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 8,
+              "weight": 50
+            },
+            {
+              "id": "97830922-55A6-4F44-8FAA-B52D58486AE5",
+              "index": 2,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 8,
+              "weight": 60
+            }
+          ],
+          "skipped": false,
+          "templateExerciseID": "39B61060-16EF-4957-9B94-0D83060DC0CA",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "First session: 3 sets of 8–12 reps.",
+          "date": "2026-12-08T12:00:00Z",
+          "exerciseNameSnapshot": "Leg Press",
+          "id": "4143162C-FD3C-4977-AE46-59AF0B41A80E",
+          "lastSummary": "",
+          "notes": "",
+          "order": 2,
+          "sets": [
+            {
+              "id": "CB21E0AB-1162-4CB8-82F0-5C137A3F7421",
+              "index": 0,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 12,
+              "weight": 60
+            },
+            {
+              "id": "2A403087-B711-4AFE-9D11-368A052855B4",
+              "index": 1,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 10,
+              "weight": 80
+            },
+            {
+              "id": "0B10183B-7229-49D0-A01B-108967407532",
+              "index": 2,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 10,
+              "weight": 90
+            }
+          ],
+          "skipped": false,
+          "templateExerciseID": "36FA6C93-802B-4894-8F26-0FAE46F8E813",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "First session: 3 sets of 10–15 reps.",
+          "date": "2026-12-08T12:00:00Z",
+          "exerciseNameSnapshot": "Hip Abduction",
+          "id": "7DEC6D78-A397-447A-A733-94377BDBF4B3",
+          "lastSummary": "",
+          "notes": "",
+          "order": 3,
+          "sets": [],
+          "skipped": true,
+          "templateExerciseID": "1FC45C3B-5D86-44AA-85D2-CBE1DEE370D6",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "First session: 3 sets of 10–15 reps.",
+          "date": "2026-12-08T12:00:00Z",
+          "exerciseNameSnapshot": "Leg Curl",
+          "id": "B3E99F9A-7D81-4741-A5C0-63DCBFF0B97E",
+          "lastSummary": "",
+          "notes": "",
+          "order": 4,
+          "sets": [],
+          "skipped": true,
+          "templateExerciseID": "DEA2BE6C-97DC-4707-A1AA-AF35D1D67FA5",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "First session: 3 sets of 12–20 reps.",
+          "date": "2026-12-08T12:00:00Z",
+          "exerciseNameSnapshot": "Calf Raises",
+          "id": "23769DD0-30EA-49BD-AF24-3F2CE8A828DD",
+          "lastSummary": "",
+          "notes": "",
+          "order": 5,
+          "sets": [],
+          "skipped": true,
+          "templateExerciseID": "830C9A8B-ECC1-4D26-8CCA-6172E7CE9789",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "First session: 10 min.",
+          "date": "2026-12-08T12:00:00Z",
+          "exerciseNameSnapshot": "Cardio",
+          "id": "E1ECFFE3-E354-4EE3-8521-A840997E396D",
+          "lastSummary": "",
+          "notes": "",
+          "order": 6,
+          "sets": [
+            {
+              "calories": 148,
+              "distance": 1,
+              "durationSeconds": 720,
+              "id": "7B340576-F915-4483-B7A0-AAF85203E262",
+              "index": 0,
+              "isCompleted": true,
+              "isWarmup": false
+            }
+          ],
+          "skipped": false,
+          "templateExerciseID": "C583E459-95F3-43D4-9107-AA52460D7AAA",
+          "trackingModeRaw": "cardio"
+        }
+      ],
+      "notes": "",
+      "startedAt": "2026-12-08T12:00:00Z",
+      "templateID": "FA036D82-49E0-4CE4-A5C9-F406FDC7D72A",
+      "templateNameSnapshot": "Legs",
+      "templateOrderSnapshot": 1
+    },
+    {
+      "completedAt": "2026-12-08T13:30:00Z",
+      "id": "FA5C5139-C869-4411-A177-108803352C53",
+      "logs": [
+        {
+          "coachNote": "Same load – aim for 13+ reps on every set.",
+          "date": "2026-12-08T13:00:00Z",
+          "exerciseNameSnapshot": "Free Squat",
+          "id": "DD4F1336-5772-4A24-B8EC-C3734665BF24",
+          "lastSummary": "12, 12, 12, 12 · 8 Dec",
+          "notes": "",
+          "order": 0,
+          "sets": [],
+          "skipped": true,
+          "templateExerciseID": "84D28040-1E10-4F07-BD8E-AE60088A6F97",
+          "trackingModeRaw": "bodyweightReps"
+        },
+        {
+          "coachNote": "Repeat 60 and reach 6 reps on all 3 sets.",
+          "date": "2026-12-08T13:00:00Z",
+          "exerciseNameSnapshot": "Weighted Squat",
+          "id": "76A79354-F050-437C-B204-56A9924A3B3D",
+          "lastSummary": "40×12, 50×8, 60×8 · 8 Dec",
+          "notes": "",
+          "order": 1,
+          "sets": [],
+          "skipped": true,
+          "templateExerciseID": "39B61060-16EF-4957-9B94-0D83060DC0CA",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "Repeat 90 and reach 8 reps on all 3 sets.",
+          "date": "2026-12-08T13:00:00Z",
+          "exerciseNameSnapshot": "Leg Press",
+          "id": "A66E2DE1-5B7C-4A40-A703-A9B19753B3C0",
+          "lastSummary": "60×12, 80×10, 90×10 · 8 Dec",
+          "notes": "",
+          "order": 2,
+          "sets": [],
+          "skipped": true,
+          "templateExerciseID": "36FA6C93-802B-4894-8F26-0FAE46F8E813",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "First session: 3 sets of 8–12 reps.",
+          "date": "2026-12-08T13:00:00Z",
+          "exerciseNameSnapshot": "Leg extensions",
+          "id": "499411D2-252D-4BE9-A9FA-E7118717C128",
+          "lastSummary": "",
+          "notes": "",
+          "order": 3,
+          "sets": [
+            {
+              "id": "97E0F38B-BD52-4020-88AE-21F75B3E96B0",
+              "index": 0,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 12,
+              "weight": 40
+            },
+            {
+              "id": "2C7A6F85-C4F0-408F-8316-583A80894563",
+              "index": 1,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 11,
+              "weight": 45
+            },
+            {
+              "id": "42F3D514-95CD-44B4-8B25-165499C981A8",
+              "index": 2,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 8,
+              "weight": 50
+            }
+          ],
+          "skipped": false,
+          "templateExerciseID": "F1D8507C-DD80-4480-BC79-EA49F7692666",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "First session: 3 sets of 10–15 reps.",
+          "date": "2026-12-08T13:00:00Z",
+          "exerciseNameSnapshot": "Leg Curl",
+          "id": "A77DD0E4-A682-4995-89F2-C0BD206D0394",
+          "lastSummary": "",
+          "notes": "",
+          "order": 4,
+          "sets": [
+            {
+              "id": "39217A0F-9DDE-4922-AC6B-C3FC33E24926",
+              "index": 0,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 10,
+              "weight": 30
+            },
+            {
+              "id": "670E2EDD-1802-40B2-86B8-70F9B8AEA18C",
+              "index": 1,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 8,
+              "weight": 35
+            },
+            {
+              "id": "85143678-5920-44B2-8C68-1DBCF6562A07",
+              "index": 2,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 12,
+              "weight": 25
+            }
+          ],
+          "skipped": false,
+          "templateExerciseID": "DEA2BE6C-97DC-4707-A1AA-AF35D1D67FA5",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "First session: 3 sets of 10–15 reps.",
+          "date": "2026-12-08T13:00:00Z",
+          "exerciseNameSnapshot": "Hip Abduction",
+          "id": "7D5FBE13-2196-476E-B448-DEE829A7FACD",
+          "lastSummary": "",
+          "notes": "",
+          "order": 5,
+          "sets": [
+            {
+              "id": "52427A58-2ADD-4334-8F39-06B28F5F6BBD",
+              "index": 0,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 20,
+              "weight": 40
+            },
+            {
+              "id": "C3D222CC-AD4A-4867-900A-54831D2ADD36",
+              "index": 1,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 15,
+              "weight": 45
+            },
+            {
+              "id": "DF897D16-3474-49C8-82B5-74C8357B2819",
+              "index": 2,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 15,
+              "weight": 50
+            }
+          ],
+          "skipped": false,
+          "templateExerciseID": "1FC45C3B-5D86-44AA-85D2-CBE1DEE370D6",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "First session: 3 sets of 12–20 reps.",
+          "date": "2026-12-08T13:00:00Z",
+          "exerciseNameSnapshot": "Calf Raises",
+          "id": "287C61AD-09AF-4D5D-9A5E-E14B15C63790",
+          "lastSummary": "",
+          "notes": "",
+          "order": 6,
+          "sets": [
+            {
+              "id": "17036F5C-E794-422C-8EAB-9DDED92988AA",
+              "index": 0,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 20,
+              "weight": 20
+            },
+            {
+              "id": "FB37946F-F3FC-4D3A-90AD-C86B6D4049F7",
+              "index": 1,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 20,
+              "weight": 20
+            },
+            {
+              "id": "E8ABAAF8-953E-42B8-80F7-2C533F44ADF7",
+              "index": 2,
+              "isCompleted": true,
+              "isWarmup": false,
+              "reps": 15,
+              "weight": 30
+            }
+          ],
+          "skipped": false,
+          "templateExerciseID": "830C9A8B-ECC1-4D26-8CCA-6172E7CE9789",
+          "trackingModeRaw": "weightReps"
+        },
+        {
+          "coachNote": "Target met – extend to 17 min.",
+          "date": "2026-12-08T13:00:00Z",
+          "exerciseNameSnapshot": "Cardio",
+          "id": "3E6928A6-5B13-4BFA-8E16-B11DC9E0D01C",
+          "lastSummary": "12 min · 1 km · 8 Dec",
+          "notes": "",
+          "order": 7,
+          "sets": [],
+          "skipped": true,
+          "templateExerciseID": "C583E459-95F3-43D4-9107-AA52460D7AAA",
+          "trackingModeRaw": "cardio"
+        }
+      ],
+      "notes": "",
+      "startedAt": "2026-12-08T13:00:00Z",
+      "templateID": "FA036D82-49E0-4CE4-A5C9-F406FDC7D72A",
+      "templateNameSnapshot": "Legs",
+      "templateOrderSnapshot": 1
+    }
+  ]
+}
